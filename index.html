@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ritisha Routroy · creative developer</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefcf9;
+      color: #1e1b18;
+      line-height: 1.45;
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f0e5dc;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c29a6b;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* header / nav */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0 20px;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-bottom: 1px solid #f0e3d8;
+    }
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #d87c3c, #e6ab8c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #3a2c21;
+      transition: color 0.2s;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover {
+      color: #d87c3c;
+    }
+    .btn-outline {
+      border: 1.5px solid #d87c3c;
+      background: transparent;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #d87c3c;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.85rem;
+    }
+    .btn-outline:hover {
+      background: #d87c3c;
+      color: white;
+    }
+
+    /* greeting & hero */
+    .greeting {
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .greeting-text {
+      background: #f2ebe4;
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #b75f2a;
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 40px 0 60px 0;
+    }
+    .hero-content {
+      flex: 1.2;
+    }
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #281f17;
+    }
+    .hero-name {
+      background: linear-gradient(120deg, #f7e3d4, #f7e3d4 60%, transparent);
+      padding: 0 6px;
+    }
+    .hero-tagline {
+      font-size: 1.25rem;
+      color: #5a4230;
+      margin: 20px 0 28px;
+      max-width: 550px;
+      border-left: 3px solid #d87c3c;
+      padding-left: 20px;
+      font-weight: 400;
+    }
+    .badge-pill {
+      background: #f1e2d6;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #aa5f32;
+      margin-top: 8px;
+    }
+    
+    /* PHOTO CARD — place for Ritisha's photo (you'll add the image source) */
+    .hero-photo-card {
+      flex: 0.9;
+      background: #fff9f2;
+      border-radius: 36px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 25px 35px -12px rgba(0,0,0,0.08);
+      border: 1px solid #f2e2d4;
+      transition: transform 0.2s ease;
+    }
+    .hero-photo-card:hover {
+      transform: translateY(-5px);
+    }
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 260px;
+      margin: 0 auto;
+      border-radius: 48% 52% 44% 56% / 60% 38% 62% 40%;
+      overflow: hidden;
+      background: #eedbcb;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+      border: 3px solid white;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-caption {
+      margin-top: 20px;
+      font-weight: 500;
+      color: #b05f32;
+      font-size: 0.9rem;
+      background: #fef3ea;
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 60px;
+    }
+    .photo-note {
+      margin-top: 12px;
+      font-size: 0.7rem;
+      color: #9b7a60;
+      background: #f9f1ea;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    /* about section + rest same as original but with emoji sprinkles */
+    .about-section {
+      background: #fff9f4;
+      border-radius: 48px;
+      margin: 40px 0;
+      padding: 48px 40px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 56px;
+      height: 3px;
+      background: #d87c3c;
+      border-radius: 4px;
+    }
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      margin-top: 28px;
+    }
+    .about-text {
+      flex: 1.5;
+    }
+    .about-text p {
+      margin-bottom: 20px;
+      color: #3e2e21;
+      line-height: 1.55;
+    }
+    .hobbies-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .hobby-tag {
+      background: white;
+      border: 1px solid #e7d6ca;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #a25d33;
+    }
+    .goals-box, .subjects-box {
+      flex: 1;
+      background: white;
+      border-radius: 32px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      border: 1px solid #f0e2d6;
+    }
+    .goals-box h3, .subjects-box h3 {
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+    .goals-box ul, .subjects-box ul {
+      padding-left: 20px;
+      list-style-type: none;
+    }
+    .goals-box li, .subjects-box li {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .skills-section {
+      margin: 70px 0 50px;
+    }
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .skill-card {
+      background: white;
+      border-radius: 28px;
+      padding: 18px 28px;
+      flex: 1 1 150px;
+      text-align: center;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+      border: 1px solid #f0e1d4;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .skill-card i {
+      font-size: 2rem;
+      color: #d87c3c;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .academics {
+      margin: 60px 0;
+      background: #ffffff;
+      border-radius: 40px;
+      padding: 32px 28px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.03);
+    }
+    .table-wrapper {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid #f0e2d6;
+    }
+    th {
+      background-color: #fdf7f1;
+      font-weight: 700;
+      color: #b45f2b;
+    }
+    .grade-f {
+      color: #c26b3a;
+      font-weight: 600;
+    }
+    .grade-aplus {
+      color: #2a7f49;
+      font-weight: 600;
+    }
+    .average-row {
+      background: #fef5ed;
+      font-weight: 600;
+    }
+    .fav-website {
+      background: #f6ede5;
+      border-radius: 32px;
+      padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 40px 0 30px;
+    }
+    .fav-link {
+      background: white;
+      padding: 10px 24px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 600;
+      color: #d87c3c;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-section {
+      background: #ffffffef;
+      border-radius: 48px;
+      padding: 48px 40px;
+      margin: 60px 0 40px;
+      box-shadow: 0 20px 32px -12px rgba(0,0,0,0.05);
+      border: 1px solid #f0e1d2;
+    }
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      justify-content: space-between;
+    }
+    .contact-info {
+      flex: 1;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .contact-detail i {
+      width: 32px;
+      font-size: 1.5rem;
+      color: #d87c3c;
+    }
+    .contact-form {
+      flex: 1;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 14px 20px;
+      border: 1px solid #e6d5c8;
+      border-radius: 36px;
+      font-family: 'Inter', sans-serif;
+      background: #fefaf7;
+    }
+    input:focus, textarea:focus {
+      border-color: #d87c3c;
+      outline: none;
+    }
+    .btn-submit {
+      background: #2c241e;
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover {
+      background: #d87c3c;
+    }
+    footer {
+      background: #231f1b;
+      color: #e2cfbd;
+      padding: 40px 0 24px;
+      border-radius: 32px 32px 0 0;
+      margin-top: 40px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+    }
+    .social-icons a {
+      color: #dfc9b5;
+      margin-left: 20px;
+      font-size: 1.3rem;
+      transition: color 0.2s;
+    }
+    .copyright {
+      text-align: center;
+      font-size: 0.75rem;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid #3f3228;
+    }
+    @media (max-width: 800px) {
+      .hero-content h1 { font-size: 2.5rem; }
+      .about-grid { flex-direction: column; }
+      .hero-photo-card { margin-top: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <nav class="navbar">
+    <div class="logo">✨ ritisha.design</div>
+    <ul class="nav-links">
+      <li><a href="#about">About 🧡</a></li>
+      <li><a href="#skills">Skills 🚀</a></li>
+      <li><a href="#academics">Academics 📚</a></li>
+      <li><a href="#contact">Contact 💌</a></li>
+    </ul>
+    <button class="btn-outline" id="resumeBtn">Resume &nbsp;→</button>
+  </nav>
+
+  <div class="greeting">
+    <div class="greeting-text" id="greetingMsg">🌙 Good Evening, Ritisha Routroy! ✨</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-content">
+      <h1><span class="hero-name">RITISHA<br>ROUTROY</span> 🎀</h1>
+      <div class="hero-tagline">
+        Passionate student developer crafting clean, modern and interactive web experiences — one line of code at a time. 💻✨
+      </div>
+      <div class="badge-pill">
+        <i class="fas fa-code"></i> Frontend Dev · Creative Coder · 🌸
+      </div>
+    </div>
+
+
+    <div class="hero-photo-card">
+      <div class="photo-frame" id="photoFrame">
+        <img id="profileImage" src="ritisha.jpg" alt="Ritisha Routroy portrait">
+      </div>
+      <div class="photo-caption">
+        <i class="fas fa-camera"></i> Ritisha Routroy 💫
+      </div>
+      <div class="photo-note">
+        ⭐ 🌟 ⭐  your creative energy  ⭐ 🌟 ⭐
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- about section with extra emojis -->
+<section id="about">
+  <div class="container">
+    <div class="about-section">
+      <h2 class="section-title">About Me 🧸✨</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>🌸 Hi! I'm Ritisha Routroy, a passionate student developer from Odisha, India. I'm currently studying and honing my skills in frontend web development, blending creativity with functionality to build memorable digital experiences. 🌈</p>
+          <p>🎧 My hobbies include coding, game testing, exploring tech tools, and solving logic puzzles. I love turning creative ideas into real-world digital experiences that make people smile. ☕🎨</p>
+          <div class="hobbies-list">
+            <span class="hobby-tag"><i class="fas fa-laptop-code"></i> coding 🧩</span>
+            <span class="hobby-tag"><i class="fas fa-gamepad"></i> game testing 🎮</span>
+            <span class="hobby-tag"><i class="fas fa-tools"></i> tech tools 🛠️</span>
+            <span class="hobby-tag"><i class="fas fa-puzzle-piece"></i> logic puzzles 🧠</span>
+          </div>
+        </div>
+        <div class="goals-box">
+          <h3><i class="fas fa-bullseye"></i> My Goals 🚀</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Become a full-stack web developer 💻</li>
+            <li><i class="fas fa-check-circle"></i> Build and launch my own SaaS product ⚡</li>
+            <li><i class="fas fa-check-circle"></i> Contribute to open-source projects 🌍</li>
+            <li><i class="fas fa-check-circle"></i> Land a top tech internship 🎯</li>
+          </ul>
+        </div>
+        <div class="subjects-box">
+          <h3><i class="fas fa-book-open"></i> Subjects I Study 📖</h3>
+          <ul>
+            <li><i class="fas fa-calculator"></i> Mathematics 📐</li>
+            <li><i class="fas fa-microchip"></i> Computer Science 🖥️</li>
+            <li><i class="fas fa-atom"></i> Physics ⚛️</li>
+            <li><i class="fas fa-language"></i> English 📝</li>
+            <li><i class="fas fa-window-maximize"></i> Operating System 🧩</li>
+            <li><i class="fas fa-code-branch"></i> Programming Fundamentals 🔁</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- skills -->
+<section id="skills">
+  <div class="container">
+    <div class="skills-section">
+      <h2 class="section-title">My Skills ⚙️✨</h2>
+      <p style="color: #5a4230; margin-top: 8px;">Technologies and tools I work with regularly. 🛠️</p>
+      <div class="skills-grid">
+        <div class="skill-card"><i class="fab fa-html5"></i> HTML5 🧱</div>
+        <div class="skill-card"><i class="fab fa-css3-alt"></i> CSS3 🎨</div>
+        <div class="skill-card"><i class="fab fa-js"></i> JavaScript ⚡</div>
+        <div class="skill-card"><i class="fab fa-react"></i> React ⚛️</div>
+        <div class="skill-card"><i class="fab fa-git-alt"></i> Git/GitHub 🐙</div>
+        <div class="skill-card"><i class="fas fa-mobile-alt"></i> Responsive Design 📱</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- academics table with playful emojis -->
+<section id="academics">
+  <div class="container">
+    <div class="academics">
+      <h2 class="section-title">Academics & Marks 🎓📊</h2>
+      <p style="margin-bottom: 16px;">My subject-wise performance overview. 📈✨</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Subject 📚</th><th>Marks 🎯</th><th>Grade 🏆</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Calculus 📐</td><td>78</td><td class="grade-f">A 🌱</td></tr>
+            <tr><td>2</td><td>Operating System 🧠</td><td>96</td><td class="grade-aplus">A+ 🔥</td></tr>
+            <tr><td>3</td><td>Physics ⚛️</td><td>85</td><td>A 🌟</td></tr>
+            <tr><td>4</td><td>Data Structure 🌲</td><td>78</td><td>B+ 📌</td></tr>
+            <tr><td>5</td><td>Web Development 🌐</td><td>98</td><td class="grade-aplus">A+ 💎</td></tr>
+            <tr class="average-row"><td colspan="2"><strong>Average 🧮</strong></td><td colspan="2"><strong>77.4%</strong>  —  keep growing 🚀✨</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- favorite website with extra emojis -->
+<div class="container">
+  <div class="fav-website">
+    <span><i class="fas fa-heart" style="color:#d87c3c;"></i> <strong>Favourite Website</strong> — Where code lives & inspires 💡✨</span>
+    <a href="https://github.com/Ritisha742" target="_blank" class="fav-link"><i class="fab fa-github"></i> GitHub 🐙</a>
+  </div>
+</div>
+
+<!-- contact section with playful emojis -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-section">
+      <h2 class="section-title">Contact Me 💌📬</h2>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <h3>Let's connect ✨🤝</h3>
+          <div class="contact-detail"><i class="fas fa-envelope"></i> <span>ritisharoutrayitm1088@gmail.com</span> ✉️</div>
+          <div class="contact-detail"><i class="fas fa-phone-alt"></i> <span>+91 79784 16343</span> 📞</div>
+          <div class="contact-detail"><i class="fab fa-instagram"></i> <span>ritisha_routroy</span> 📸✨</div>
+          <div class="contact-detail"><i class="fab fa-linkedin"></i> <span>Ritisha Ritisha Routray</span> 🔗</div>
+          <div class="contact-detail"><i class="fas fa-crown"></i> <span>open for collabs 🌈</span></div>
+        </div>
+        <div class="contact-form">
+          <form id="messageForm">
+            <div class="form-group"><input type="text" placeholder="Your name 💫" id="nameInput" required></div>
+            <div class="form-group"><input type="email" placeholder="Email address 📧" id="emailInput" required></div>
+            <div class="form-group"><textarea rows="3" placeholder="Tell me about your project or just say hi! 🎨" id="msgInput" required></textarea></div>
+            <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send message 🚀</button>
+            <p id="formFeedback" style="margin-top: 12px; font-size: 0.8rem;"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">✨ ritisha.routroy 💖</div>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="copyright">© 2025 Ritisha Routroy — built with warmth, code & curiosity ☕✨</div>
+  </div>
+</footer>
+
+<script>
+  // dynamic greeting with extra emoji flavor
+  function updateGreeting() {
+    const greetingEl = document.getElementById('greetingMsg');
+    if (!greetingEl) return;
+    const hour = new Date().getHours();
+    let greetingText = '';
+    if (hour < 12) greetingText = '🌤️ Good Morning, Ritisha Routroy! ✨☕';
+    else if (hour < 18) greetingText = '☀️ Good Afternoon, Ritisha Routroy! 🌸💻';
+    else greetingText = '🌙 Good Evening, Ritisha Routroy! ✨🌙';
+    greetingEl.textContent = greetingText;
+  }
+  updateGreeting();
+  setInterval(updateGreeting, 60000);
+
+  // Resume button
+  document.getElementById('resumeBtn')?.addEventListener('click', () => alert("✨ Ritisha's resume — available upon request. Let's connect! 💼"));
+
+  // CONTACT FORM
+  const contactForm = document.getElementById('messageForm');
+  const feedback = document.getElementById('formFeedback');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('nameInput')?.value.trim();
+      const email = document.getElementById('emailInput')?.value.trim();
+      const msg = document.getElementById('msgInput')?.value.trim();
+      if (name && email && msg) {
+        feedback.innerHTML = `📬 Thanks ${name}! Ritisha will reach out soon. 💌✨`;
+        feedback.style.color = '#2a7f49';
+        contactForm.reset();
+        setTimeout(() => { feedback.innerHTML = ''; }, 4000);
+      } else {
+        feedback.innerHTML = '❌ Please fill all fields before sending. 🌟';
+        feedback.style.color = '#c26b3a';
+      }
+    });
+  }
+
+  // smooth scroll for nav
+  document.querySelectorAll('.nav-links a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href').substring(1).split(' ')[0];
+      const targetElem = document.getElementById(targetId);
+      if (targetElem) {
+        e.preventDefault();
+        targetElem.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+  
+  // small hint: user can replace photo by modifying the img src directly
+  console.log("✨ Ritisha's portfolio — ready! To add your photo, replace the src of #profileImage with your image path.");
+</script>
+</body>
+</html>
